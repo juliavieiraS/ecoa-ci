@@ -60,6 +60,7 @@
             <select name="area" required>
               <option value="">Escolha a sua área</option>
             </select>
+            <input name="areaOutra" class="other-input" maxlength="60" placeholder="Qual é a sua área?" aria-label="Nome da área" hidden />
           </label>
         </div>
       </section>
@@ -85,7 +86,9 @@
               <option>Toda a empresa</option>
               <option>Liderança</option>
               <option>Uma área específica</option>
+              <option value="Outro">Outro público</option>
             </select>
+            <input name="publicoOutro" class="other-input" maxlength="80" placeholder="Para quem? Ex.: time de Vendas, novos colaboradores" aria-label="Público do comunicado" hidden />
           </label>
           <label>Link <span class="opt">opcional</span> <input type="url" name="link" placeholder="https://" /></label>
         </div>

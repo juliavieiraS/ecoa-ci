@@ -242,6 +242,24 @@ let formTipo = "evento";
 let formFotos = [];
 let formCanais = new Set(["gchat", "gmail"]);
 
+function bindOtherField(selectSel, triggerValue, inputSel) {
+  const sel = $(selectSel);
+  const field = $(inputSel);
+  sel.addEventListener("change", () => {
+    const show = sel.value === triggerValue;
+    field.hidden = !show;
+    field.required = show;
+    if (show) field.focus();
+  });
+}
+
+// Valor final do campo: o texto digitado quando a opção é "Outra/Outro"
+function choiceValue(fd, name, triggerValue, otherName) {
+  const v = fd.get(name);
+  const outro = String(fd.get(otherName) || "").trim();
+  return v === triggerValue && outro ? outro : v;
+}
+
 function initForm() {
   const areaSel = $('select[name="area"]');
   AREAS.forEach((a) => areaSel.insertAdjacentHTML("beforeend", `<option>${esc(a)}</option>`));
@@ -249,6 +267,9 @@ function initForm() {
 
   renderTypePicker();
   renderFormChannels();
+  // "Outra" área / "Outro público": abre um campo para escrever
+  bindOtherField('select[name="area"]', "Outra", 'input[name="areaOutra"]');
+  bindOtherField('select[name="publico"]', "Outro", 'input[name="publicoOutro"]');
 
   const input = $("#photoInput");
   const dz = $("#dropzone");
@@ -263,6 +284,7 @@ function initForm() {
       formFotos = []; formTipo = "evento"; formCanais = new Set(["gchat", "gmail"]);
       $('input[name="data"]').value = new Date().toISOString().slice(0, 10);
       renderTypePicker(); renderFormChannels(); renderFormThumbs(); prefillAuthor();
+      $$("#submitForm .other-input").forEach((i) => { i.hidden = true; i.required = false; });
     });
   });
   $("#newSubmission").addEventListener("click", () => {
@@ -323,14 +345,14 @@ function onSubmit(e) {
     status: "pendente",
     autor: fd.get("autor").trim(),
     dono: session.nome,
-    area: fd.get("area"),
+    area: choiceValue(fd, "area", "Outra", "areaOutra"),
     tipo: t.id, tipoLabel: t.label, tipoEmoji: t.emoji,
     titulo: fd.get("titulo").trim(),
     data: fd.get("data"),
     local: fd.get("local").trim(),
     descricao: fd.get("descricao").trim(),
     destaques: fd.get("destaques").trim(),
-    publico: fd.get("publico"),
+    publico: choiceValue(fd, "publico", "Outro", "publicoOutro"),
     link: fd.get("link").trim(),
     canaisSugeridos: [...formCanais],
     canaisSelecionados: formCanais.size ? [...formCanais] : ["gchat"],
