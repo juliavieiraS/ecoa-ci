@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ecoa: um ponto que fala e duas ondas de eco -->
+  <rect width="64" height="64" rx="16" fill="#17204A"/>
+  <circle cx="21" cy="32" r="8" fill="#FF4F8B"/>
+  <path d="M33 20a17 17 0 0 1 0 24" stroke="#FF4F8B" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M42 13a27 27 0 0 1 0 38" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
