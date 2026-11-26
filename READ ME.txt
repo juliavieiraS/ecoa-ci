@@ -1,0 +1,196 @@
+=====================================================================
+  ECOA - COMUNICAÇÃO INTERNA COM IA
+  Protótipo acadêmico | HTML, CSS e JavaScript
+=====================================================================
+
+
+1. QUAL PROBLEMA É ATACADO?
+---------------------------------------------------------------------
+
+Em muitas empresas, coisas boas acontecem nas áreas e a empresa toda
+nunca fica sabendo. Alguém vai a um evento, um time bate uma meta, um
+projeto é entregue, alguém aprende algo útil, e isso fica restrito a
+quem estava por perto.
+
+Isso acontece por três motivos principais:
+
+- Os colaboradores não sabem como nem para quem mandar a informação, e
+  muitos não se sentem à vontade para escrever um texto "oficial".
+
+- O time de Comunicação Interna recebe informações soltas e
+  incompletas, por canais diferentes, e gasta muito tempo apurando e
+  reescrevendo.
+
+- Cada canal pede um formato diferente. Um aviso no Google Chat é curto
+  e direto, um e-mail para a empresa toda tem assunto e parágrafos, e
+  uma matéria na intranet é mais completa. Reescrever o mesmo conteúdo
+  várias vezes é um trabalho repetitivo.
+
+No fim, o trabalho das áreas aparece pouco e o time de comunicação
+fica sobrecarregado com tarefas operacionais.
+
+
+2. QUAL FOI A IDEIA?
+---------------------------------------------------------------------
+
+Criar um espaço único e simples, o "Ecoa", onde qualquer colaborador
+conta com as próprias palavras algo que gostaria de compartilhar com a
+empresa. A partir desse relato, uma IA escreve rascunhos de comunicado
+prontos para cada canal.
+
+A IA não publica nada sozinha. Ela faz o trabalho pesado do primeiro
+rascunho, e quem decide é sempre uma pessoa: o profissional de
+Comunicação Interna revisa, ajusta textos e fotos, escolhe os canais e
+decide quando publicar.
+
+Como a empresa usa Google Workspace, os canais principais são Google
+Chat, Gmail e Google Sites (intranet). Também deixamos exemplos de
+outros canais, como Slack, TV corporativa e LinkedIn.
+
+
+3. QUAL É A LÓGICA DE FUNCIONAMENTO DA SOLUÇÃO?
+---------------------------------------------------------------------
+
+O Ecoa tem dois perfis, e cada um vê apenas o que lhe diz respeito.
+Para facilitar a demonstração, não há login: na primeira visita a
+pessoa escolhe como quer ser chamada, e um botão na barra lateral
+alterna entre os dois perfis.
+
+COLABORADOR(A)
+  Preenche um formulário
+  simples: o tipo de conteúdo (evento, conquista, projeto, aviso,
+  boas-vindas ou aprendizado), um título, o relato do que aconteceu,
+  alguns destaques e, se quiser, fotos. Também pode sugerir em quais
+  canais imagina o comunicado. Depois, acompanha em "Meus envios" se o
+  conteúdo está pendente, em edição ou já publicado.
+
+COMUNICAÇÃO INTERNA
+  Encontra uma fila com tudo o que chegou.
+  Ao abrir um conteúdo, escolhe os canais e pede para a IA gerar os
+  textos. Cada canal ganha a sua versão, com uma prévia de como vai
+  ficar. A pessoa edita o que quiser, pode pedir ajustes rápidos à IA
+  ("mais curto", "mais formal", "mais descontraído", "revisar
+  português"), organiza as fotos e, por fim, clica em "Enviar para os
+  canais".
+
+  No fim da fila há um pequeno painel "Em números", que mostra
+  quantos relatos já foram publicados, quantos estão em edição e
+  quantos aguardam, além de quais canais e tipos de conteúdo mais
+  aparecem. Assim a equipe enxerga o volume de trabalho e o alcance
+  da comunicação de relance.
+
+O caminho de um conteúdo:
+
+  Colaborador conta o que aconteceu
+        |
+        v
+  O conteúdo entra na fila da Comunicação
+        |
+        v
+  A IA escreve um rascunho para cada canal escolhido
+        |
+        v
+  A Comunicação revisa, edita e publica
+        |
+        v
+  O colaborador vê que o conteúdo foi publicado
+
+
+4. QUAL É A CONSTRUÇÃO TÉCNICA?
+---------------------------------------------------------------------
+
+A estrutura
+
+  O Ecoa é um site feito em HTML, CSS e JavaScript, sem precisar
+  instalar nada: basta abrir o index.html no navegador. As informações
+  (envios e login) ficam guardadas no próprio navegador, o que é
+  suficiente para um protótipo. A parte de inteligência artificial
+  fica separada no arquivo ai.js, e o restante da aplicação no app.js.
+
+O agente de IA
+
+  A IA funciona como um agente com um papel bem definido: ela é uma
+  redatora do time de Comunicação Interna. Esse papel é dado por uma
+  instrução fixa (o "prompt de sistema"), que acompanha todo pedido e
+  diz como ela deve se comportar:
+
+  - escrever em português, com tom humano, positivo e inclusivo;
+  - usar apenas os fatos do relato e das fotos, sem inventar nada;
+  - quando faltar alguma informação, deixar um aviso [confirmar: ...]
+    para a Comunicação completar;
+  - dar crédito a quem participou e mostrar por que aquilo importa;
+  - respeitar o jeito de cada canal: curto e com emojis no Google Chat,
+    com assunto e saudação no e-mail, mais completo na intranet, uma
+    frase só na TV corporativa, e assim por diante.
+
+O que a IA sabe fazer na solução (skills)
+
+  - Escrever para vários canais: um único relato vira várias versões,
+    cada uma no formato certo.
+  - Entender imagens: as fotos enviadas vão junto com o relato, e a IA
+    pode citar o que aparece nelas.
+  - Reescrever sob demanda: encurtar, deixar mais formal ou mais leve,
+    e revisar o português de um texto específico.
+
+Como o site conversa com a IA (protocolo)
+
+  Usamos o Gemini, a IA do Google, pelo plano gratuito. O site envia
+  um pedido pela internet para a API do Gemini, usando uma chave
+  gratuita criada no Google AI Studio. Nesse pedido vão a instrução
+  fixa, o relato e as fotos.
+
+  Um detalhe importante: o site pede que a resposta venha organizada
+  em um formato padrão (JSON), com um campo para cada canal. Assim, em
+  vez de um texto corrido, a IA devolve as versões já separadas, e o
+  site consegue colocar cada uma na sua aba automaticamente.
+
+E se a IA falhar?
+
+  O protótipo tem um "modo demonstração", que monta os rascunhos a
+  partir de modelos de texto prontos, usando as informações do
+  formulário. Ele entra em ação quando a IA não está configurada ou
+  quando algo dá errado (chave inválida, limite do plano gratuito,
+  servidor do Google sobrecarregado ou sem internet). O site avisa o
+  que aconteceu e o fluxo continua normalmente, sem travar.
+
+Passo a passo da geração de texto
+
+  1. A Comunicação escolhe os canais e clica em "Gerar textos com IA".
+  2. O site junta o relato, as fotos e a lista de canais.
+  3. Esse pacote é enviado ao Gemini, junto com a instrução fixa.
+  4. O Gemini devolve uma versão do texto para cada canal.
+  5. O site mostra cada versão em uma aba, com a prévia ao lado.
+  6. A Comunicação revisa, ajusta e publica.
+
+
+5. QUAL É O RESULTADO FINAL ESPERADO?
+---------------------------------------------------------------------
+
+  - Mais histórias das áreas chegando à Comunicação Interna, porque
+    contar algo fica fácil: basta preencher um formulário simples.
+  - Menos tempo gasto no primeiro rascunho. A equipe passa a revisar e
+    lapidar, em vez de escrever tudo do zero para cada canal.
+  - Comunicados adequados a cada canal e sempre revisados por uma
+    pessoa antes de publicar.
+  - Quem enviou acompanha o que aconteceu com o seu conteúdo.
+  - A Comunicação acompanha em números o que foi publicado e em quais
+    canais, o que ajuda a planejar e a mostrar resultados.
+  - Mais reconhecimento para o trabalho dos times, fortalecendo a
+    cultura e o engajamento.
+
+Para virar um produto real, os próximos passos seriam: login com as
+contas Google da empresa, publicação real em cada canal, e um
+servidor para guardar os dados e a chave da IA com segurança.
+
+
+=====================================================================
+COMO USAR
+---------------------------------------------------------------------
+  1. Abra o arquivo index.html no navegador e escolha o seu nome.
+  2. No perfil de colaborador ("Eu"), envie um conteúdo.
+  3. Clique no botão da barra lateral para ir ao perfil da
+     Comunicação Interna ("CI").
+  4. (Opcional) Na engrenagem, marque "Usar Gemini" e cole uma chave
+     gratuita criada em https://aistudio.google.com/apikey
+  5. Abra o conteúdo na fila, gere os textos, edite e publique.
+=====================================================================

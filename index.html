@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ecoa · Comunicação Interna com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-perfil="funcionario">
+
+  <!-- ============ BARRA LATERAL ============ -->
+  <aside class="rail" aria-label="Perfil">
+    <div class="rail-logo" aria-label="Ecoa">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <circle cx="12" cy="20" r="6" fill="currentColor"/>
+        <path d="M21 11a12 12 0 0 1 0 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M27 6a19 19 0 0 1 0 28" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>ecoa</span>
+    </div>
+
+    <button class="rail-switch" id="switchProfile" type="button">
+      <span class="switch-track" aria-hidden="true">
+        <span class="switch-opt" data-p="funcionario">Eu</span>
+        <span class="switch-opt" data-p="comunicacao">CI</span>
+        <span class="switch-knob"></span>
+      </span>
+      <span class="switch-label" id="switchProfileLabel">Ver como Comunicação Interna</span>
+      <span class="badge" id="pendingBadge" hidden>0</span>
+    </button>
+
+    <div class="rail-bottom">
+      <button class="icon-btn" id="openSettings" type="button" title="Configurações da IA" aria-label="Configurações da IA" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="rail-me" id="editName" type="button" title="Mudar meu nome">
+        <span class="avatar" id="railAvatar">?</span>
+        <span class="rail-me-text"><strong id="railName"></strong><small id="railRole"></small></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ VIEW: COMPARTILHAR (colaborador) ============ -->
+  <main class="view view-share" id="view-compartilhar" hidden>
+    <header class="hero">
+      <h1 class="echo" data-echo="O que merece ecoar?">O que merece ecoar?</h1>
+      <p>Um evento, uma meta batida, um projeto entregue, algo que você aprendeu. Conte do seu jeito: a IA prepara o comunicado e o time de Comunicação Interna revisa antes de publicar.</p>
+    </header>
+
+    <form id="submitForm" class="sheet" novalidate>
+      <section class="block">
+        <h2>Sobre você</h2>
+        <div class="grid-2">
+          <label>Seu nome <input name="autor" required placeholder="Como você quer aparecer" /></label>
+          <label>Área ou time
+            <select name="area" required>
+              <option value="">Escolha a sua área</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>O que aconteceu</h2>
+        <div class="type-picker" id="typePicker" role="group" aria-label="Tipo de conteúdo"></div>
+
+        <label>Título <input name="titulo" required maxlength="120" placeholder="Time de Dados foi ao Google Cloud Summit" /></label>
+        <div class="grid-2">
+          <label>Data <input type="date" name="data" /></label>
+          <label>Local <span class="opt">opcional</span> <input name="local" placeholder="São Paulo, online…" /></label>
+        </div>
+        <label>Conte com suas palavras
+          <textarea name="descricao" required rows="6" placeholder="Quem participou, o que fizeram, o que aprenderam, qual foi o resultado. Não precisa caprichar no texto: essa parte é com a IA."></textarea>
+        </label>
+        <label>Destaques <span class="opt">um por linha, opcional</span>
+          <textarea name="destaques" rows="3" placeholder="3 palestras sobre IA generativa&#10;Contato com 5 possíveis parceiros"></textarea>
+        </label>
+        <div class="grid-2">
+          <label>Para quem
+            <select name="publico">
+              <option>Toda a empresa</option>
+              <option>Liderança</option>
+              <option>Uma área específica</option>
+            </select>
+          </label>
+          <label>Link <span class="opt">opcional</span> <input type="url" name="link" placeholder="https://" /></label>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Fotos <span class="opt">até 6</span></h2>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="photoInput" accept="image/*" multiple hidden />
+          <span>Arraste as fotos para cá ou <u>escolha no computador</u></span>
+        </label>
+        <div class="thumbs" id="formThumbs"></div>
+      </section>
+
+      <section class="block">
+        <h2>Onde você imagina isso</h2>
+        <p class="hint">É só uma sugestão. Quem decide os canais é a Comunicação Interna.</p>
+        <div class="chips" id="formChannels"></div>
+      </section>
+
+      <div class="form-actions">
+        <button type="reset" class="btn ghost">Limpar</button>
+        <button type="submit" class="btn primary">Enviar para a Comunicação</button>
+      </div>
+    </form>
+
+    <section class="sheet success" id="submitSuccess" hidden>
+      <h2>Recebido!</h2>
+      <p>Seu relato entrou na fila da Comunicação Interna. Acompanhe o andamento logo abaixo, em “Meus envios”.</p>
+      <div class="form-actions">
+        <button class="btn primary" id="newSubmission">Enviar outro</button>
+      </div>
+    </section>
+
+    <section class="my-subs" id="mySubs">
+      <h2>Meus envios</h2>
+      <ul class="my-subs-list" id="mySubsList"></ul>
+    </section>
+  </main>
+
+  <!-- ============ VIEW: PAINEL (comunicação interna) ============ -->
+  <main class="view panel-view" id="view-painel" hidden>
+    <aside class="queue">
+      <div class="queue-head">
+        <h2>Chegou na fila</h2>
+        <div class="seg" id="queueFilter">
+          <button data-filter="pendente" class="active">Pendentes</button>
+          <button data-filter="publicado">Publicados</button>
+          <button data-filter="todos">Todos</button>
+        </div>
+      </div>
+      <ul class="queue-list" id="queueList"></ul>
+      <section class="stats" id="stats" aria-label="Resumo dos comunicados"></section>
+    </aside>
+
+    <section class="editor" id="editor">
+      <div class="empty-state">
+        <h2>Escolha um relato na fila</h2>
+        <p>Abra um relato para gerar os textos com IA, ajustar cada canal, cuidar das fotos e publicar.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL: NOME ============ -->
+  <dialog id="nameDialog" class="dialog">
+    <form class="dialog-body" id="nameForm">
+      <h2>Como podemos te chamar?</h2>
+      <p class="muted">Seu nome aparece nos relatos que você enviar. Dá para mudar depois, clicando nele na barra lateral.</p>
+      <label>Nome <input id="nameInput" maxlength="60" autocomplete="name" placeholder="Seu nome" required /></label>
+      <div class="form-actions">
+        <button type="button" class="btn ghost" id="nameCancel">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar nome</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ MODAL: CONFIGURAÇÕES ============ -->
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog" class="dialog-body" id="settingsForm">
+      <h2>Configurações da IA</h2>
+      <p class="muted">Sem chave, o Ecoa usa o <b>modo demonstração</b>, com modelos de texto prontos. Com uma chave gratuita do Gemini, a IA do Google escreve os textos e também olha as fotos.</p>
+      <p class="muted small-text">Para criar a chave, entre em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> com sua conta Google e clique em “Create API key”.</p>
+      <label class="switch-row">
+        <input type="checkbox" name="useAI" id="useAI" />
+        <span>Usar Gemini para gerar os textos</span>
+      </label>
+      <label>Chave da API do Gemini
+        <input type="password" name="apiKey" id="apiKey" placeholder="AIza…" autocomplete="off" />
+      </label>
+      <label>Modelo
+        <input name="model" id="aiModel" placeholder="gemini-3.8-flash" autocomplete="off" />
+      </label>
+      <p class="warn">A chave fica salva só neste navegador e as chamadas saem direto dele. Serve para o protótipo; numa versão real, isso passaria por um servidor.</p>
+      <div class="form-actions">
+        <button value="cancel" class="btn ghost">Cancelar</button>
+        <button value="save" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ MODAL: PUBLICAR ============ -->
+  <dialog id="publishDialog" class="dialog">
+    <div class="dialog-body" id="publishBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
